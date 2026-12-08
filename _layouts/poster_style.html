@@ -180,9 +180,14 @@ document.addEventListener('keydown', function(e) {
 document.querySelectorAll('.copy-btn').forEach(function(btn) {
   btn.addEventListener('click', function() {
     var textarea = document.getElementById(btn.dataset.target);
+    if (!navigator.clipboard) { btn.textContent = 'Copy failed'; return; }
     navigator.clipboard.writeText(textarea.value).then(function() {
       var original = btn.textContent;
       btn.textContent = 'Copied!';
+      setTimeout(function() { btn.textContent = original; }, 2000);
+    }).catch(function() {
+      var original = btn.textContent;
+      btn.textContent = 'Copy failed';
       setTimeout(function() { btn.textContent = original; }, 2000);
     });
   });
