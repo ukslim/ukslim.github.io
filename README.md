@@ -1,3 +1,6 @@
-# Your blog
+# john.hartnup.uk
 
-This is the repository for your blog! Click *_config.yml* above to get started and fill in the details. Then click *index.md* and edit it to start creating your home page.
+Source for the personal blog at <https://john.hartnup.uk>, built with Jekyll and published by GitHub Pages.
+
+- Run locally: `./serve.sh` (serves at <http://localhost:4000>)
+- Repository layout, writing conventions and agent instructions: see [AGENTS.md](AGENTS.md)
