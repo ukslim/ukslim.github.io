@@ -1,7 +1,7 @@
 ---
 title: "As If"
 date: 2026-12-08
-description: "A letter to her husband from a woman detained as an 'Experientially Null Individual'."
+description: "A letter home"
 ---
 
 *Marram Sands Residential Assessment Centre* *Block C, Chalet 14*
