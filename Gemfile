@@ -31,3 +31,9 @@ end
 gem "wdm", "~> 0.1.1", :install_if => Gem.win_platform?
 
 
+
+# Ruby 3.4 drops bigdecimal from the default gems. The pinned liquid 4.0.x
+# (via github-pages) requires it, so on Ruby 3.3 (see serve.sh) it prints a
+# "bigdecimal was loaded from the standard library" warning at startup.
+# Declaring it here silences that. GitHub Pages builds ignore this Gemfile.
+gem "bigdecimal"
