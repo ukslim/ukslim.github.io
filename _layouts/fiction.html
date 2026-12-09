@@ -10,6 +10,10 @@ layout: page
   {% endif %}
 {% endif %}
 
+{% unless page.path contains '.src.md' %}
+<p class="fiction-meta">{% include fiction-reading.html text=content %}</p>
+{% endunless %}
+
 <div class="fiction-body">
 {{ content }}
 </div>

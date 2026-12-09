@@ -29,9 +29,7 @@ In some stories I share some of my workings - partial transcripts or description
     {% if story.description %}<p class="fiction-blurb">{{ story.description }}</p>{% endif %}
     {% assign source_path = story.path | replace: '.md', '.src.md' %}
     {% assign source = site.fiction | where: 'path', source_path | first %}
-    {% if source %}
-    <p class="fiction-workings"><a href="{{ source.url }}">workings</a></p>
-    {% endif %}
+    <p class="fiction-workings">{% include fiction-reading.html text=story.content %}{% if source %} · <a href="{{ source.url }}">workings</a>{% endif %}</p>
   </li>
   {% endunless %}
   {% endfor %}

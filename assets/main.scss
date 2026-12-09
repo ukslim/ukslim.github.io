@@ -432,6 +432,16 @@
   margin-top: 2rem;
 }
 
+.fiction-meta {
+  @include relative-font-size(0.8125);
+  color: $grey-color;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.fiction-workings {
+  color: $grey-color;
+}
+
 .fiction-nav {
   margin-top: 0;
   margin-bottom: 1.5rem;

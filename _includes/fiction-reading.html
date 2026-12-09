@@ -1,0 +1,32 @@
+{%- comment -%}
+  Word count and reading time for a story.
+  Usage: {% include fiction-reading.html text=content %}
+
+  Reading time follows Brysbaert's letter-based estimate: about 1,095 letters
+  a minute, counting letters (and digits) but not spaces or punctuation.
+  Letter counts track vocabulary difficulty better than word counts.
+  The word count is rounded to the nearest hundred.
+{%- endcomment -%}
+{%- assign plain = include.text | strip_html -%}
+{%- assign words = plain | number_of_words -%}
+{%- assign letters = plain
+  | replace: '&quot;', '' | replace: '&amp;', '' | replace: '&#39;', '' | replace: '&apos;', ''
+  | replace: '&lt;', '' | replace: '&gt;', '' | replace: '&nbsp;', ''
+  | remove: ' ' | remove: ' ' | strip_newlines | remove: '	'
+  | remove: '.' | remove: ',' | remove: ';' | remove: ':' | remove: '!' | remove: '?'
+  | remove: "'" | remove: '"' | remove: '‘' | remove: '’' | remove: '“' | remove: '”'
+  | remove: '—' | remove: '–' | remove: '-' | remove: '…' | remove: '(' | remove: ')'
+  | remove: '[' | remove: ']' | remove: '/' | remove: '*' | remove: '&' | remove: '|'
+  | size -%}
+{%- assign minutes = letters | divided_by: 1095.0 | round -%}
+{%- if minutes < 1 %}{% assign minutes = 1 %}{% endif -%}
+{%- assign hundreds = words | divided_by: 100.0 | round -%}
+{%- if hundreds < 1 %}{% assign hundreds = 1 %}{% endif -%}
+{%- assign thousands = hundreds | divided_by: 10 -%}
+{%- assign rest = hundreds | modulo: 10 -%}
+{%- if thousands > 0 -%}
+  {%- capture shown_words %}{{ thousands }},{{ rest }}00{% endcapture -%}
+{%- else -%}
+  {%- capture shown_words %}{{ rest }}00{% endcapture -%}
+{%- endif -%}
+<span class="fiction-reading">{{ shown_words }} words – {{ minutes }} minute reading time</span>
