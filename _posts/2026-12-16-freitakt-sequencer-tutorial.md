@@ -13,7 +13,7 @@ illustrated from the firmware's own screens.
 
 {% include image url="freitakt-sequencer-tutorial.jpg" w="600" link="https://john.hartnup.uk/fm1-freitakt-tutorial/freitakt-sequencer-tutorial.html" caption="A step from the tutorial" %}
 
-The FM-1 is an extremely cute Chinese-made synthesiser not much bigger than 
+The FM-1 is an extremely cute and very cheap (£45) Chinese-made synthesiser not much bigger than 
 a mobile phone. As it comes, what it does is slightly underwhelming. It's a digital
 computer in a box, and it runs an emulator that simulates an FM synthesiser.
 
